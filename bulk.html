@@ -1,30 +1,132 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>BULK — TVL Watch Demo</title>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BULK — TVL Watch prototype</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="BULK — TVL Watch prototype">
+<meta property="og:description" content="In the last 90 days this bot would have flagged 9 moves of ±5% or more — biggest: -27.9% on total TVL (Sep 6).">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="In the last 90 days this bot would have flagged 9 moves of ±5% or more — biggest: -27.9% on total TVL (Sep 6).">
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f19;color:#e5e7eb;margin:0;padding:32px}
-.wrap{max-width:820px;margin:auto} h1{margin:0 0 4px} .sub{color:#9ca3af;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.card{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:14px}
-.card small{color:#9ca3af;display:block} .card b{font-size:20px}
-.up{color:#34d399} .down{color:#f87171}
-.panel{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:16px;margin-bottom:20px}
-table{width:100%;border-collapse:collapse} td{padding:6px 0;border-bottom:1px solid #232b45} .r{text-align:right}
-pre{background:#0f1424;border-radius:8px;padding:14px;white-space:pre-wrap;margin:0}
-.badge{display:inline-block;background:#1e293b;border-radius:99px;padding:3px 10px;font-size:12px;color:#a5b4fc}
-</style></head><body><div class="wrap">
-<h1>BULK <span class="badge">live prototype</span></h1>
-<div class="sub">Derivatives · built for the BULK team by TVL Watch · data as of 2026-11-28 01:23 UTC</div>
-<div class="cards">
-<div class="card"><small>TVL</small><b>$6.68M</b></div>
-<div class="card"><small>24h</small><b class="up">+0.06%</b></div>
-<div class="card"><small>7d</small><b class="up">+0.66%</b></div>
-<div class="card"><small>30d</small><b class="down">-18.11%</b></div></div>
-<div class="panel"><b>TVL — last 90 days</b><svg viewBox="0 0 720 160" width="100%" height="160"><polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="0.0,6.0 8.1,9.9 16.2,11.5 24.3,14.3 32.4,17.1 40.4,19.2 48.5,76.7 56.6,89.1 64.7,111.7 72.8,120.3 80.9,125.7 89.0,127.8 97.1,120.4 105.2,123.7 113.3,127.4 121.3,132.9 129.4,132.4 137.5,132.5 145.6,135.8 153.7,138.2 161.8,139.0 169.9,140.2 178.0,142.6 186.1,142.2 194.2,139.7 202.2,138.5 210.3,139.0 218.4,138.6 226.5,139.3 234.6,140.7 242.7,139.4 250.8,140.2 258.9,140.1 267.0,140.8 275.1,140.8 283.1,140.5 291.2,140.5 299.3,141.2 307.4,140.9 315.5,141.1 323.6,141.2 331.7,141.5 339.8,140.8 347.9,140.5 356.0,140.5 364.0,140.3 372.1,140.3 380.2,137.8 388.3,137.9 396.4,137.3 404.5,136.2 412.6,136.9 420.7,136.4 428.8,135.9 436.9,136.1 444.9,135.4 453.0,135.7 461.1,135.6 469.2,134.8 477.3,137.6 485.4,138.0 493.5,139.4 501.6,139.3 509.7,148.7 517.8,148.8 525.8,150.3 533.9,144.4 542.0,145.0 550.1,145.4 558.2,145.1 566.3,144.4 574.4,144.0 582.5,144.8 590.6,145.0 598.7,145.3 606.7,145.1 614.8,146.6 622.9,147.0 631.0,149.2 639.1,152.0 647.2,152.3 655.3,153.3 663.4,154.0 671.5,153.1 679.6,153.1 687.6,152.3 695.7,153.8 703.8,153.9 711.9,153.6 720.0,153.5"/></svg></div>
-<div class="panel"><b>TVL by chain</b><table><tr><td>Solana</td><td class='r'>$6.68M</td></tr></table></div>
-<div class="panel"><b>What your team receives in Telegram (every day + instant alerts on ±5% moves)</b><br><br><pre>📊 BULK — TVL Daily Digest
-TVL: $6.68M
-24h +0.06% | 7d +0.66% | 30d -18.11%
-Top chains:
-  • Solana: $6.68M
-— TVL Watch</pre></div>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e17;color:#e6e8ef;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1c2340;color:#a5b4fc;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;letter-spacing:.3px}
+h1{font-size:30px;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:#8b93a7;font-size:14px}
+.insight{margin:20px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;font-size:16px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.card{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:12px 14px}
+.card small{display:block;color:#8b93a7;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.card b{font-size:20px}
+.up{color:#34d399}.down{color:#f87171}.muted{color:#8b93a7}
+.panel{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;margin-bottom:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#8b93a7;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:#8b93a7;font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px 8px}
+td{padding:9px 6px;border-top:1px solid #1f2742}
+.r{text-align:right}
+.bar{height:6px;background:#1f2742;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:#6366f1}
+tr.me td{background:#1c2340;font-weight:700}
+.tgwin{background:#17212b;border-radius:14px;overflow:hidden;border:1px solid #22303e}
+.tghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c3a;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.tghead small{color:#7f91a4;display:block;font-size:12px}
+.tgbody{padding:14px;display:flex;flex-direction:column;gap:10px;background:#0e1621}
+.msg{align-self:flex-start;max-width:92%;background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px 6px;white-space:pre-wrap;font-size:14px}
+.msg.cmd{align-self:flex-end;background:#2b5278;border-radius:12px 12px 4px 12px}
+.msg .t{display:block;text-align:right;color:#6d7f8f;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;position:relative}
+.tier.hot{border-color:#6366f1;box-shadow:0 0 0 1px #6366f1 inset}
+.tier .tag{position:absolute;top:-10px;right:14px;background:#6366f1;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.price{font-size:26px;font-weight:800;margin:4px 0 10px}
+.price span{font-size:13px;color:#8b93a7;font-weight:500}
+.tier ul{margin:0;padding-left:18px;color:#c7cbd6;font-size:14px}
+.tier li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:14px;font-size:14px}
+.step b{display:block;color:#a5b4fc;font-size:22px}
+.cta{text-align:center;padding:22px;border-radius:14px;background:#121829;border:1px dashed #4338ca;font-size:16px}
+.foot{color:#5f6779;font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:720px){
+ h1{font-size:24px}.grid2,.tiers,.steps{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<span class="badge">LIVE PROTOTYPE · BUILT FOR BULK</span>
+<h1>BULK · TVL Watch</h1>
+<div class="sub">Telegram monitoring bot for your team & community · Derivatives · data as of Nov 28, 2026 12:00 UTC</div>
+
+<div class="insight">In the last 90 days this bot would have flagged 9 moves of ±5% or more — biggest: -27.9% on total TVL (Sep 6).</div>
+
+<div class="cards"><div class="card"><small>TVL</small><b>$6.66M</b></div><div class="card"><small>24h</small><b class="down">-0.4%</b></div><div class="card"><small>7d</small><b class="up">+0.2%</b></div><div class="card"><small>30d</small><b class="down">-18.5%</b></div><div class="card"><small>Category rank</small><b>#22</b> <span class="muted">/ 292</span></div></div>
+
+<div class="panel"><h2>TVL — last 90 days</h2><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="TVL last 90 days"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0,200 L0.0,24.0 L8.4,25.7 L16.9,30.3 L25.3,32.2 L33.8,35.4 L42.2,38.7 L50.7,41.2 L59.1,109.0 L67.6,123.5 L76.0,150.1 L84.4,160.3 L92.9,166.7 L101.3,169.2 L109.8,160.5 L118.2,164.3 L126.7,168.7 L135.1,175.1 L143.6,174.6 L152.0,174.7 L160.4,178.6 L168.9,181.4 L177.3,182.4 L185.8,183.8 L194.2,186.6 L202.7,186.1 L211.1,183.1 L219.6,181.7 L228.0,182.3 L236.4,181.9 L244.9,182.6 L253.3,184.3 L261.8,182.8 L270.2,183.7 L278.7,183.7 L287.1,184.4 L295.6,184.5 L304.0,184.1 L312.4,184.1 L320.9,184.9 L329.3,184.6 L337.8,184.9 L346.2,184.9 L354.7,185.3 L363.1,184.4 L371.6,184.1 L380.0,184.0 L388.4,183.9 L396.9,183.9 L405.3,181.0 L413.8,181.0 L422.2,180.3 L430.7,179.0 L439.1,179.8 L447.6,179.3 L456.0,178.6 L464.4,178.9 L472.9,178.1 L481.3,178.4 L489.8,178.4 L498.2,177.4 L506.7,180.6 L515.1,181.1 L523.6,182.8 L532.0,182.7 L540.4,193.8 L548.9,193.8 L557.3,195.6 L565.8,188.7 L574.2,189.4 L582.7,189.8 L591.1,189.5 L599.6,188.7 L608.0,188.2 L616.4,189.2 L624.9,189.4 L633.3,189.7 L641.8,189.5 L650.2,191.3 L658.7,191.7 L667.1,194.3 L675.6,197.6 L684.0,198.0 L692.4,199.2 L700.9,200.0 L709.3,198.9 L717.8,198.9 L726.2,198.0 L734.7,199.8 L743.1,199.9 L751.6,199.5 L760.0,199.8 L760,200 Z" fill="url(#g)"/><polyline points="0.0,24.0 8.4,25.7 16.9,30.3 25.3,32.2 33.8,35.4 42.2,38.7 50.7,41.2 59.1,109.0 67.6,123.5 76.0,150.1 84.4,160.3 92.9,166.7 101.3,169.2 109.8,160.5 118.2,164.3 126.7,168.7 135.1,175.1 143.6,174.6 152.0,174.7 160.4,178.6 168.9,181.4 177.3,182.4 185.8,183.8 194.2,186.6 202.7,186.1 211.1,183.1 219.6,181.7 228.0,182.3 236.4,181.9 244.9,182.6 253.3,184.3 261.8,182.8 270.2,183.7 278.7,183.7 287.1,184.4 295.6,184.5 304.0,184.1 312.4,184.1 320.9,184.9 329.3,184.6 337.8,184.9 346.2,184.9 354.7,185.3 363.1,184.4 371.6,184.1 380.0,184.0 388.4,183.9 396.9,183.9 405.3,181.0 413.8,181.0 422.2,180.3 430.7,179.0 439.1,179.8 447.6,179.3 456.0,178.6 464.4,178.9 472.9,178.1 481.3,178.4 489.8,178.4 498.2,177.4 506.7,180.6 515.1,181.1 523.6,182.8 532.0,182.7 540.4,193.8 548.9,193.8 557.3,195.6 565.8,188.7 574.2,189.4 582.7,189.8 591.1,189.5 599.6,188.7 608.0,188.2 616.4,189.2 624.9,189.4 633.3,189.7 641.8,189.5 650.2,191.3 658.7,191.7 667.1,194.3 675.6,197.6 684.0,198.0 692.4,199.2 700.9,200.0 709.3,198.9 717.8,198.9 726.2,198.0 734.7,199.8 743.1,199.9 751.6,199.5 760.0,199.8" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="565.8" cy="188.7" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="540.4" cy="193.8" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="135.1" cy="175.1" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="109.8" cy="160.5" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="92.9" cy="166.7" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="84.4" cy="160.3" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="76.0" cy="150.1" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="67.6" cy="123.5" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="59.1" cy="109.0" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><text x="4" y="16" fill="#8b93a7" font-size="12">$20.48M</text><text x="4" y="194" fill="#8b93a7" font-size="12">$6.64M</text><text x="0" y="228" fill="#8b93a7" font-size="12">Aug 30</text><text x="760" y="228" fill="#8b93a7" font-size="12" text-anchor="end">Nov 28</text></svg>
+<div class="legend"><span>alert threshold: <b>±5%</b></span><span><i class="dot" style="background:#f87171"></i>drop alert</span><span><i class="dot" style="background:#34d399"></i>growth alert</span><span><i class="dot" style="background:#f59e0b;border-radius:2px"></i>per-chain alert</span></div></div>
+
+<div class="grid2">
+<div><h2>Alerts your team would have received</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>alerts · last 90 days, replayed on your real data</small></div></div><div class="tgbody"><div class="msg">🚀 BULK — total TVL +7.7%
+$6.99M → $7.53M (+$540.2K)
+Nov 5<span class="t">Nov 5</span></div><div class="msg">🚨 BULK — total TVL -10.9%
+$8.00M → $7.13M (-$873.5K)
+Nov 2<span class="t">Nov 2</span></div><div class="msg">🚨 BULK — total TVL -5.5%
+$9.10M → $8.60M (-$501.0K)
+Sep 15<span class="t">Sep 15</span></div><div class="msg">🚀 BULK — total TVL +7.5%
+$9.07M → $9.75M (+$682.4K)
+Sep 12<span class="t">Sep 12</span></div><div class="msg">🚨 BULK — total TVL -5.2%
+$9.77M → $9.26M (-$504.2K)
+Sep 10<span class="t">Sep 10</span></div><div class="msg">🚨 BULK — total TVL -7.5%
+$10.56M → $9.77M (-$796.8K)
+Sep 9<span class="t">Sep 9</span></div></div></div><p class="muted" style="margin:10px 0 0">+ 3 more in the last 90 days.</p></div>
+<div><h2>What lands in your Telegram</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>daily digest + commands</small></div></div><div class="tgbody"><div class="msg">📊 BULK — Daily TVL digest
+TVL $6.66M · 24h -0.4% · 7d +0.2% · 30d -18.5%
+Rank #22 of 292 in Derivatives
+
+— TVL Watch<span class="t">09:00</span></div><div class="msg cmd">/peers<span class="t">09:14</span></div><div class="msg">🏁 Derivatives — #22 of 292
+#20 MUX Perps — $7.29M (7d +1.7%)
+#21 TurboFlow Perps — $6.74M (7d +0.2%)
+▶ #22 BULK — $6.66M (7d -0.7%)
+#23 Gains Network — $5.62M (7d -8.9%)
+#24 dYdX V3 — $5.46M (7d +0.2%)<span class="t">09:14</span></div></div></div></div>
+</div>
+<br>
+
+<div class="panel"><h2>TVL by chain</h2>
+<table><tr><th>Chain</th><th class="r">TVL</th><th class="hide-m">Share</th><th class="r">7d</th><th class="r">30d</th><th class="hide-m r">30d trend</th></tr><tr><td>Solana</td><td class="r">$6.66M</td><td class="hide-m"><div class="bar"><i style="width:100%"></i></div></td><td class="r up">+0.2%</td><td class="r down">-18.5%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,3.6 7.3,5.5 11.0,5.3 14.7,18.0 18.3,18.0 22.0,20.0 25.7,12.2 29.3,12.9 33.0,13.4 36.7,13.0 40.3,12.2 44.0,11.6 47.7,12.7 51.3,13.0 55.0,13.3 58.7,13.1 62.3,15.1 66.0,15.6 69.7,18.6 73.3,22.3 77.0,22.7 80.7,24.0 84.3,25.0 88.0,23.8 91.7,23.8 95.3,22.8 99.0,24.7 102.7,24.8 106.3,24.4 110.0,24.8" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr></table></div>
+
+<div class="panel"><h2>Competitive position — Derivatives</h2><table><tr><th>Rank</th><th>Protocol</th><th class="r">TVL</th><th class="r">7d</th></tr><tr class=""><td>#19</td><td>Antarctic</td><td class="r">$8.76M</td><td class="r up">+0.5%</td></tr><tr class=""><td>#20</td><td>MUX Perps</td><td class="r">$7.29M</td><td class="r up">+1.7%</td></tr><tr class=""><td>#21</td><td>TurboFlow Perps</td><td class="r">$6.74M</td><td class="r up">+0.2%</td></tr><tr class="me"><td>#22</td><td>BULK</td><td class="r">$6.66M</td><td class="r down">-0.7%</td></tr><tr class=""><td>#23</td><td>Gains Network</td><td class="r">$5.62M</td><td class="r down">-8.9%</td></tr><tr class=""><td>#24</td><td>dYdX V3</td><td class="r">$5.46M</td><td class="r up">+0.2%</td></tr><tr class=""><td>#25</td><td>Contango V2</td><td class="r">$5.25M</td><td class="r down">-5.2%</td></tr></table><p class="muted" style="margin:10px 0 0;font-size:13px">The bot pings your team the moment a competitor overtakes you — or you overtake them.</p></div>
+
+<h2>Packages</h2>
+<div class="tiers">
+<div class="tier"><div>Starter</div><div class="price">$900 <span>one-off</span></div><ul>
+<li>Bot live in your group or channel</li><li>Daily digest + instant ±5% alerts (total & per chain), threshold tuned to your volatility</li>
+<li>Competitor rank alerts</li><li>/tvl /chains /peers commands</li><li>You own the code · Docker deploy in 1 command</li></ul></div>
+<div class="tier hot"><span class="tag">MOST CHOSEN</span><div>Pro</div><div class="price">$1,500 <span>one-off</span></div><ul>
+<li>Everything in Starter</li><li>Custom whale / pool / contract-event alerts</li>
+<li>Docs Q&amp;A assistant for your community chat</li><li>Custom thresholds & multiple chats</li></ul></div>
+<div class="tier"><div>Care</div><div class="price">$250 <span>/ month, optional</span></div><ul>
+<li>Managed hosting & uptime monitoring</li><li>Fixes when data sources change</li><li>New alerts on request</li><li>Cancel anytime</li></ul></div>
+</div>
+<br>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1</b>Reply to the message you got with this link</div>
+<div class="step"><b>2</b>Bot running in your private test group within 24h</div>
+<div class="step"><b>3</b>Pay only after you've seen it working (USDC/USDT · Base, Arbitrum)</div>
+<div class="step"><b>4</b>Code + deploy handed over, or we host it for you</div>
+</div>
+<br>
+
+<div class="cta">Want this live for <b>BULK</b>? Just reply in the Telegram chat where you received this link.</div>
+<div class="foot">Prototype generated from public DefiLlama data. Alerts above are a replay of real day-over-day moves on your TVL.</div>
 </div></body></html>

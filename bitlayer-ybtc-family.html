@@ -1,31 +1,136 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Bitlayer YBTC Family — TVL Watch Demo</title>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bitlayer YBTC Family — TVL Watch prototype</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bitlayer YBTC Family — TVL Watch prototype">
+<meta property="og:description" content="In the last 90 days this bot would have flagged 7 moves of ±5% or more — biggest: +6.5% on total TVL (Sep 22).">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="In the last 90 days this bot would have flagged 7 moves of ±5% or more — biggest: +6.5% on total TVL (Sep 22).">
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f19;color:#e5e7eb;margin:0;padding:32px}
-.wrap{max-width:820px;margin:auto} h1{margin:0 0 4px} .sub{color:#9ca3af;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.card{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:14px}
-.card small{color:#9ca3af;display:block} .card b{font-size:20px}
-.up{color:#34d399} .down{color:#f87171}
-.panel{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:16px;margin-bottom:20px}
-table{width:100%;border-collapse:collapse} td{padding:6px 0;border-bottom:1px solid #232b45} .r{text-align:right}
-pre{background:#0f1424;border-radius:8px;padding:14px;white-space:pre-wrap;margin:0}
-.badge{display:inline-block;background:#1e293b;border-radius:99px;padding:3px 10px;font-size:12px;color:#a5b4fc}
-</style></head><body><div class="wrap">
-<h1>Bitlayer YBTC Family <span class="badge">live prototype</span></h1>
-<div class="sub">Anchor BTC · built for the Bitlayer YBTC Family team by TVL Watch · data as of 2026-11-28 01:23 UTC</div>
-<div class="cards">
-<div class="card"><small>TVL</small><b>$23.97M</b></div>
-<div class="card"><small>24h</small><b class="down">-0.99%</b></div>
-<div class="card"><small>7d</small><b class="up">+1.90%</b></div>
-<div class="card"><small>30d</small><b class="down">-26.49%</b></div></div>
-<div class="panel"><b>TVL — last 90 days</b><svg viewBox="0 0 720 160" width="100%" height="160"><polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="0.0,51.1 8.1,47.5 16.2,55.3 24.3,54.5 32.4,33.5 40.4,42.1 48.5,40.8 56.6,39.2 64.7,45.4 72.8,47.7 80.9,50.0 89.0,57.2 97.1,55.1 105.2,54.7 113.3,56.6 121.3,50.7 129.4,62.5 137.5,59.2 145.6,59.5 153.7,31.9 161.8,33.3 169.9,33.8 178.0,6.0 186.1,7.9 194.2,17.2 202.2,16.4 210.3,19.1 218.4,17.7 226.5,17.9 234.6,22.8 242.7,22.5 250.8,21.7 258.9,15.1 267.0,16.0 275.1,15.3 283.1,6.5 291.2,9.5 299.3,11.6 307.4,23.3 315.5,31.6 323.6,27.0 331.7,24.9 339.8,20.1 347.9,32.6 356.0,22.4 364.0,31.2 372.1,28.3 380.2,32.3 388.3,32.8 396.4,27.9 404.5,31.9 412.6,25.1 420.7,18.3 428.8,33.2 436.9,37.4 444.9,36.4 453.0,40.2 461.1,40.1 469.2,36.0 477.3,34.5 485.4,56.4 493.5,54.9 501.6,53.7 509.7,49.4 517.8,58.0 525.8,56.3 533.9,38.9 542.0,63.0 550.1,64.2 558.2,65.0 566.3,67.7 574.4,68.1 582.5,76.1 590.6,76.1 598.7,88.3 606.7,103.6 614.8,125.1 622.9,121.5 631.0,124.2 639.1,122.8 647.2,131.9 655.3,137.3 663.4,154.0 671.5,147.0 679.6,142.0 687.6,141.5 695.7,149.0 703.8,144.2 711.9,145.0 720.0,148.1"/></svg></div>
-<div class="panel"><b>TVL by chain</b><table><tr><td>Bitcoin</td><td class='r'>$23.96M</td></tr><tr><td>Ethereum</td><td class='r'>$7.4K</td></tr></table></div>
-<div class="panel"><b>What your team receives in Telegram (every day + instant alerts on ±5% moves)</b><br><br><pre>📊 Bitlayer YBTC Family — TVL Daily Digest
-TVL: $23.97M
-24h -0.99% | 7d +1.90% | 30d -26.49%
-Top chains:
-  • Bitcoin: $23.96M
-  • Ethereum: $7.4K
-— TVL Watch</pre></div>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e17;color:#e6e8ef;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1c2340;color:#a5b4fc;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;letter-spacing:.3px}
+h1{font-size:30px;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:#8b93a7;font-size:14px}
+.insight{margin:20px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;font-size:16px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.card{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:12px 14px}
+.card small{display:block;color:#8b93a7;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.card b{font-size:20px}
+.up{color:#34d399}.down{color:#f87171}.muted{color:#8b93a7}
+.panel{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;margin-bottom:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#8b93a7;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:#8b93a7;font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px 8px}
+td{padding:9px 6px;border-top:1px solid #1f2742}
+.r{text-align:right}
+.bar{height:6px;background:#1f2742;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:#6366f1}
+tr.me td{background:#1c2340;font-weight:700}
+.tgwin{background:#17212b;border-radius:14px;overflow:hidden;border:1px solid #22303e}
+.tghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c3a;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.tghead small{color:#7f91a4;display:block;font-size:12px}
+.tgbody{padding:14px;display:flex;flex-direction:column;gap:10px;background:#0e1621}
+.msg{align-self:flex-start;max-width:92%;background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px 6px;white-space:pre-wrap;font-size:14px}
+.msg.cmd{align-self:flex-end;background:#2b5278;border-radius:12px 12px 4px 12px}
+.msg .t{display:block;text-align:right;color:#6d7f8f;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;position:relative}
+.tier.hot{border-color:#6366f1;box-shadow:0 0 0 1px #6366f1 inset}
+.tier .tag{position:absolute;top:-10px;right:14px;background:#6366f1;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.price{font-size:26px;font-weight:800;margin:4px 0 10px}
+.price span{font-size:13px;color:#8b93a7;font-weight:500}
+.tier ul{margin:0;padding-left:18px;color:#c7cbd6;font-size:14px}
+.tier li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:14px;font-size:14px}
+.step b{display:block;color:#a5b4fc;font-size:22px}
+.cta{text-align:center;padding:22px;border-radius:14px;background:#121829;border:1px dashed #4338ca;font-size:16px}
+.foot{color:#5f6779;font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:720px){
+ h1{font-size:24px}.grid2,.tiers,.steps{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<span class="badge">LIVE PROTOTYPE · BUILT FOR BITLAYER YBTC FAMILY</span>
+<h1>Bitlayer YBTC Family · TVL Watch</h1>
+<div class="sub">Telegram monitoring bot for your team & community · Anchor BTC · data as of Nov 28, 2026 12:00 UTC</div>
+
+<div class="insight">In the last 90 days this bot would have flagged 7 moves of ±5% or more — biggest: +6.5% on total TVL (Sep 22).</div>
+
+<div class="cards"><div class="card"><small>TVL</small><b>$23.81M</b></div><div class="card"><small>24h</small><b class="down">-1.6%</b></div><div class="card"><small>7d</small><b class="up">+1.2%</b></div><div class="card"><small>30d</small><b class="down">-27.0%</b></div><div class="card"><small>Category rank</small><b>#4</b> <span class="muted">/ 8</span></div></div>
+
+<div class="panel"><h2>TVL — last 90 days</h2><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="TVL last 90 days"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0,200 L0.0,75.8 L8.4,77.6 L16.9,73.4 L25.3,82.6 L33.8,81.6 L42.2,56.7 L50.7,67.0 L59.1,65.4 L67.6,63.5 L76.0,70.8 L84.4,73.6 L92.9,76.3 L101.3,84.9 L109.8,82.4 L118.2,81.9 L126.7,84.2 L135.1,77.2 L143.6,91.2 L152.0,87.3 L160.4,87.6 L168.9,54.8 L177.3,56.5 L185.8,57.0 L194.2,24.0 L202.7,26.3 L211.1,37.3 L219.6,36.3 L228.0,39.5 L236.4,37.9 L244.9,38.2 L253.3,44.0 L261.8,43.7 L270.2,42.7 L278.7,34.8 L287.1,35.8 L295.6,35.1 L304.0,24.6 L312.4,28.2 L320.9,30.6 L329.3,44.6 L337.8,54.4 L346.2,48.9 L354.7,46.5 L363.1,40.8 L371.6,55.6 L380.0,43.5 L388.4,54.0 L396.9,50.5 L405.3,55.3 L413.8,55.9 L422.2,50.1 L430.7,54.8 L439.1,46.7 L447.6,38.6 L456.0,56.3 L464.4,61.3 L472.9,60.1 L481.3,64.6 L489.8,64.5 L498.2,59.7 L506.7,57.9 L515.1,83.9 L523.6,82.1 L532.0,80.7 L540.4,75.6 L548.9,85.9 L557.3,83.8 L565.8,63.1 L574.2,91.8 L582.7,93.2 L591.1,94.1 L599.6,97.4 L608.0,97.8 L616.4,107.4 L624.9,107.3 L633.3,121.9 L641.8,140.1 L650.2,165.6 L658.7,161.3 L667.1,164.5 L675.6,162.9 L684.0,173.7 L692.4,180.1 L700.9,200.0 L709.3,191.7 L717.8,185.7 L726.2,185.2 L734.7,194.1 L743.1,188.3 L751.6,189.3 L760.0,195.4 L760,200 Z" fill="url(#g)"/><polyline points="0.0,75.8 8.4,77.6 16.9,73.4 25.3,82.6 33.8,81.6 42.2,56.7 50.7,67.0 59.1,65.4 67.6,63.5 76.0,70.8 84.4,73.6 92.9,76.3 101.3,84.9 109.8,82.4 118.2,81.9 126.7,84.2 135.1,77.2 143.6,91.2 152.0,87.3 160.4,87.6 168.9,54.8 177.3,56.5 185.8,57.0 194.2,24.0 202.7,26.3 211.1,37.3 219.6,36.3 228.0,39.5 236.4,37.9 244.9,38.2 253.3,44.0 261.8,43.7 270.2,42.7 278.7,34.8 287.1,35.8 295.6,35.1 304.0,24.6 312.4,28.2 320.9,30.6 329.3,44.6 337.8,54.4 346.2,48.9 354.7,46.5 363.1,40.8 371.6,55.6 380.0,43.5 388.4,54.0 396.9,50.5 405.3,55.3 413.8,55.9 422.2,50.1 430.7,54.8 439.1,46.7 447.6,38.6 456.0,56.3 464.4,61.3 472.9,60.1 481.3,64.6 489.8,64.5 498.2,59.7 506.7,57.9 515.1,83.9 523.6,82.1 532.0,80.7 540.4,75.6 548.9,85.9 557.3,83.8 565.8,63.1 574.2,91.8 582.7,93.2 591.1,94.1 599.6,97.4 608.0,97.8 616.4,107.4 624.9,107.3 633.3,121.9 641.8,140.1 650.2,165.6 658.7,161.3 667.1,164.5 675.6,162.9 684.0,173.7 692.4,180.1 700.9,200.0 709.3,191.7 717.8,185.7 726.2,185.2 734.7,194.1 743.1,188.3 751.6,189.3 760.0,195.4" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="700.9" cy="200.0" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="650.2" cy="165.6" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="574.2" cy="91.8" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="515.1" cy="83.9" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="194.2" cy="24.0" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="168.9" cy="54.8" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="42.2" cy="56.7" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><text x="4" y="16" fill="#8b93a7" font-size="12">$34.78M</text><text x="4" y="194" fill="#8b93a7" font-size="12">$23.52M</text><text x="0" y="228" fill="#8b93a7" font-size="12">Aug 30</text><text x="760" y="228" fill="#8b93a7" font-size="12" text-anchor="end">Nov 28</text></svg>
+<div class="legend"><span>alert threshold: <b>±5%</b></span><span><i class="dot" style="background:#f87171"></i>drop alert</span><span><i class="dot" style="background:#34d399"></i>growth alert</span><span><i class="dot" style="background:#f59e0b;border-radius:2px"></i>per-chain alert</span></div></div>
+
+<div class="grid2">
+<div><h2>Alerts your team would have received</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>alerts · last 90 days, replayed on your real data</small></div></div><div class="tgbody"><div class="msg">🚨 Bitlayer YBTC Family — total TVL -5.1%
+$24.79M → $23.52M (-$1.27M)
+Nov 21<span class="t">Nov 21</span></div><div class="msg">🚨 Bitlayer YBTC Family — total TVL -6.0%
+$27.35M → $25.72M (-$1.63M)
+Nov 15<span class="t">Nov 15</span></div><div class="msg">🚨 Bitlayer YBTC Family — total TVL -5.7%
+$32.27M → $30.44M (-$1.83M)
+Nov 6<span class="t">Nov 6</span></div><div class="msg">🚨 Bitlayer YBTC Family — total TVL -5.1%
+$32.61M → $30.94M (-$1.66M)
+Oct 30<span class="t">Oct 30</span></div><div class="msg">🚀 Bitlayer YBTC Family — total TVL +6.5%
+$32.66M → $34.78M (+$2.11M)
+Sep 22<span class="t">Sep 22</span></div><div class="msg">🚀 Bitlayer YBTC Family — total TVL +6.8%
+$30.71M → $32.81M (+$2.10M)
+Sep 19<span class="t">Sep 19</span></div></div></div><p class="muted" style="margin:10px 0 0">+ 1 more in the last 90 days.</p></div>
+<div><h2>What lands in your Telegram</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>daily digest + commands</small></div></div><div class="tgbody"><div class="msg">📊 Bitlayer YBTC Family — Daily TVL digest
+TVL $23.81M · 24h -1.6% · 7d +1.2% · 30d -27.0%
+Rank #4 of 8 in Anchor BTC
+
+By chain (7d):
+• Bitcoin: $23.81M (+1.2%)
+• Ethereum: $7.4K (+0.1%)
+
+— TVL Watch<span class="t">09:00</span></div><div class="msg cmd">/peers<span class="t">09:14</span></div><div class="msg">🏁 Anchor BTC — #4 of 8
+#2 Avalon CeDeFi — $76.07M (7d +2.3%)
+#3 Vishwa — $39.52M (7d +2.5%)
+▶ #4 Bitlayer YBTC Family — $23.81M (7d +2.9%)
+#5 Hermetica hBTC — $2.61M (7d +2.3%)
+#6 Solv Others — $654.9K (7d +1.2%)<span class="t">09:14</span></div></div></div></div>
+</div>
+<br>
+
+<div class="panel"><h2>TVL by chain</h2>
+<table><tr><th>Chain</th><th class="r">TVL</th><th class="hide-m">Share</th><th class="r">7d</th><th class="r">30d</th><th class="hide-m r">30d trend</th></tr><tr><td>Bitcoin</td><td class="r">$23.81M</td><td class="hide-m"><div class="bar"><i style="width:100%"></i></div></td><td class="r up">+1.2%</td><td class="r down">-26.6%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,7.1 7.3,6.8 11.0,6.6 14.7,5.8 18.3,7.4 22.0,7.1 25.7,3.4 29.3,7.9 33.0,8.2 36.7,8.3 40.3,8.8 44.0,8.9 47.7,10.4 51.3,10.4 55.0,12.7 58.7,15.6 62.3,19.6 66.0,18.9 69.7,19.4 73.3,19.2 77.0,20.9 80.7,21.9 84.3,25.0 88.0,23.7 91.7,22.7 95.3,22.7 99.0,24.1 102.7,23.2 106.3,23.3 110.0,24.3" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Ethereum</td><td class="r">$7.4K</td><td class="hide-m"><div class="bar"><i style="width:2%"></i></div></td><td class="r up">+0.1%</td><td class="r down">-95.6%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,3.0 7.3,3.0 11.0,3.0 14.7,3.0 18.3,3.0 22.0,3.0 25.7,25.0 29.3,25.0 33.0,25.0 36.7,25.0 40.3,25.0 44.0,25.0 47.7,25.0 51.3,25.0 55.0,25.0 58.7,25.0 62.3,25.0 66.0,25.0 69.7,25.0 73.3,25.0 77.0,25.0 80.7,25.0 84.3,25.0 88.0,25.0 91.7,25.0 95.3,25.0 99.0,25.0 102.7,25.0 106.3,25.0 110.0,25.0" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr></table></div>
+
+<div class="panel"><h2>Competitive position — Anchor BTC</h2><table><tr><th>Rank</th><th>Protocol</th><th class="r">TVL</th><th class="r">7d</th></tr><tr class=""><td>#1</td><td>Bedrock uniBTC</td><td class="r">$110.01M</td><td class="r down">-49.8%</td></tr><tr class=""><td>#2</td><td>Avalon CeDeFi</td><td class="r">$76.07M</td><td class="r up">+2.3%</td></tr><tr class=""><td>#3</td><td>Vishwa</td><td class="r">$39.52M</td><td class="r up">+2.5%</td></tr><tr class="me"><td>#4</td><td>Bitlayer YBTC Family</td><td class="r">$23.81M</td><td class="r up">+2.9%</td></tr><tr class=""><td>#5</td><td>Hermetica hBTC</td><td class="r">$2.61M</td><td class="r up">+2.3%</td></tr><tr class=""><td>#6</td><td>Solv Others</td><td class="r">$654.9K</td><td class="r up">+1.2%</td></tr><tr class=""><td>#7</td><td>SatLayer</td><td class="r">$126.1K</td><td class="r up">+3.9%</td></tr></table><p class="muted" style="margin:10px 0 0;font-size:13px">The bot pings your team the moment a competitor overtakes you — or you overtake them.</p></div>
+
+<h2>Packages</h2>
+<div class="tiers">
+<div class="tier"><div>Starter</div><div class="price">$900 <span>one-off</span></div><ul>
+<li>Bot live in your group or channel</li><li>Daily digest + instant ±5% alerts (total & per chain), threshold tuned to your volatility</li>
+<li>Competitor rank alerts</li><li>/tvl /chains /peers commands</li><li>You own the code · Docker deploy in 1 command</li></ul></div>
+<div class="tier hot"><span class="tag">MOST CHOSEN</span><div>Pro</div><div class="price">$1,500 <span>one-off</span></div><ul>
+<li>Everything in Starter</li><li>Custom whale / pool / contract-event alerts</li>
+<li>Docs Q&amp;A assistant for your community chat</li><li>Custom thresholds & multiple chats</li></ul></div>
+<div class="tier"><div>Care</div><div class="price">$250 <span>/ month, optional</span></div><ul>
+<li>Managed hosting & uptime monitoring</li><li>Fixes when data sources change</li><li>New alerts on request</li><li>Cancel anytime</li></ul></div>
+</div>
+<br>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1</b>Reply to the message you got with this link</div>
+<div class="step"><b>2</b>Bot running in your private test group within 24h</div>
+<div class="step"><b>3</b>Pay only after you've seen it working (USDC/USDT · Base, Arbitrum)</div>
+<div class="step"><b>4</b>Code + deploy handed over, or we host it for you</div>
+</div>
+<br>
+
+<div class="cta">Want this live for <b>Bitlayer YBTC Family</b>? Just reply in the Telegram chat where you received this link.</div>
+<div class="foot">Prototype generated from public DefiLlama data. Alerts above are a replay of real day-over-day moves on your TVL.</div>
 </div></body></html>

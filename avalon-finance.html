@@ -1,35 +1,139 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Avalon Finance — TVL Watch Demo</title>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Avalon Finance — TVL Watch prototype</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Avalon Finance — TVL Watch prototype">
+<meta property="og:description" content="In the last 90 days this bot would have flagged 7 moves of ±15% or more — biggest: -30.6% on total TVL (Sep 1).">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="In the last 90 days this bot would have flagged 7 moves of ±15% or more — biggest: -30.6% on total TVL (Sep 1).">
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f19;color:#e5e7eb;margin:0;padding:32px}
-.wrap{max-width:820px;margin:auto} h1{margin:0 0 4px} .sub{color:#9ca3af;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.card{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:14px}
-.card small{color:#9ca3af;display:block} .card b{font-size:20px}
-.up{color:#34d399} .down{color:#f87171}
-.panel{background:#141a2b;border:1px solid #232b45;border-radius:10px;padding:16px;margin-bottom:20px}
-table{width:100%;border-collapse:collapse} td{padding:6px 0;border-bottom:1px solid #232b45} .r{text-align:right}
-pre{background:#0f1424;border-radius:8px;padding:14px;white-space:pre-wrap;margin:0}
-.badge{display:inline-block;background:#1e293b;border-radius:99px;padding:3px 10px;font-size:12px;color:#a5b4fc}
-</style></head><body><div class="wrap">
-<h1>Avalon Finance <span class="badge">live prototype</span></h1>
-<div class="sub">Lending · built for the Avalon Finance team by TVL Watch · data as of 2026-11-28 01:23 UTC</div>
-<div class="cards">
-<div class="card"><small>TVL</small><b>$849.2K</b></div>
-<div class="card"><small>24h</small><b class="down">-9.39%</b></div>
-<div class="card"><small>7d</small><b class="down">-5.83%</b></div>
-<div class="card"><small>30d</small><b class="down">-30.18%</b></div></div>
-<div class="panel"><b>TVL — last 90 days</b><svg viewBox="0 0 720 160" width="100%" height="160"><polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="0.0,27.9 8.1,130.5 16.2,106.8 24.3,83.2 32.4,40.8 40.4,41.3 48.5,54.0 56.6,49.7 64.7,45.0 72.8,49.8 80.9,48.8 89.0,57.3 97.1,55.2 105.2,50.8 113.3,41.0 121.3,59.9 129.4,41.0 137.5,47.4 145.6,44.4 153.7,31.4 161.8,23.6 169.9,56.0 178.0,6.7 186.1,6.0 194.2,24.7 202.2,18.3 210.3,15.7 218.4,22.8 226.5,34.5 234.6,68.5 242.7,43.5 250.8,39.5 258.9,34.8 267.0,45.4 275.1,44.0 283.1,27.2 291.2,31.4 299.3,22.8 307.4,34.1 315.5,29.5 323.6,31.7 331.7,30.4 339.8,33.4 347.9,43.7 356.0,34.7 364.0,63.7 372.1,35.2 380.2,38.1 388.3,95.4 396.4,38.1 404.5,37.0 412.6,40.1 420.7,81.7 428.8,42.2 436.9,40.1 444.9,47.7 453.0,60.8 461.1,57.4 469.2,42.3 477.3,55.8 485.4,69.1 493.5,65.1 501.6,70.6 509.7,84.8 517.8,87.8 525.8,80.1 533.9,74.2 542.0,137.5 550.1,134.8 558.2,141.5 566.3,109.3 574.4,92.0 582.5,97.8 590.6,114.0 598.7,124.7 606.7,131.9 614.8,139.9 622.9,135.3 631.0,143.2 639.1,119.1 647.2,121.8 655.3,127.4 663.4,135.4 671.5,130.7 679.6,128.2 687.6,132.2 695.7,154.0 703.8,128.0 711.9,126.4 720.0,148.7"/></svg></div>
-<div class="panel"><b>TVL by chain</b><table><tr><td>IoTeX</td><td class='r'>$423.3K</td></tr><tr><td>Binance</td><td class='r'>$172.0K</td></tr><tr><td>Bitlayer</td><td class='r'>$74.3K</td></tr><tr><td>Pharos</td><td class='r'>$55.0K</td></tr><tr><td>Klaytn</td><td class='r'>$31.7K</td></tr><tr><td>Merlin</td><td class='r'>$30.2K</td></tr></table></div>
-<div class="panel"><b>What your team receives in Telegram (every day + instant alerts on ±5% moves)</b><br><br><pre>📊 Avalon Finance — TVL Daily Digest
-TVL: $849.2K
-24h -9.39% | 7d -5.83% | 30d -30.18%
-Top chains:
-  • IoTeX: $423.3K
-  • Binance: $172.0K
-  • Bitlayer: $74.3K
-  • Pharos: $55.0K
-  • Klaytn: $31.7K
-  • Merlin: $30.2K
-— TVL Watch</pre></div>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e17;color:#e6e8ef;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1c2340;color:#a5b4fc;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;letter-spacing:.3px}
+h1{font-size:30px;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:#8b93a7;font-size:14px}
+.insight{margin:20px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;font-size:16px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.card{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:12px 14px}
+.card small{display:block;color:#8b93a7;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.card b{font-size:20px}
+.up{color:#34d399}.down{color:#f87171}.muted{color:#8b93a7}
+.panel{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;margin-bottom:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#8b93a7;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:#8b93a7;font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px 8px}
+td{padding:9px 6px;border-top:1px solid #1f2742}
+.r{text-align:right}
+.bar{height:6px;background:#1f2742;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:#6366f1}
+tr.me td{background:#1c2340;font-weight:700}
+.tgwin{background:#17212b;border-radius:14px;overflow:hidden;border:1px solid #22303e}
+.tghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c3a;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.tghead small{color:#7f91a4;display:block;font-size:12px}
+.tgbody{padding:14px;display:flex;flex-direction:column;gap:10px;background:#0e1621}
+.msg{align-self:flex-start;max-width:92%;background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px 6px;white-space:pre-wrap;font-size:14px}
+.msg.cmd{align-self:flex-end;background:#2b5278;border-radius:12px 12px 4px 12px}
+.msg .t{display:block;text-align:right;color:#6d7f8f;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;position:relative}
+.tier.hot{border-color:#6366f1;box-shadow:0 0 0 1px #6366f1 inset}
+.tier .tag{position:absolute;top:-10px;right:14px;background:#6366f1;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.price{font-size:26px;font-weight:800;margin:4px 0 10px}
+.price span{font-size:13px;color:#8b93a7;font-weight:500}
+.tier ul{margin:0;padding-left:18px;color:#c7cbd6;font-size:14px}
+.tier li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:14px;font-size:14px}
+.step b{display:block;color:#a5b4fc;font-size:22px}
+.cta{text-align:center;padding:22px;border-radius:14px;background:#121829;border:1px dashed #4338ca;font-size:16px}
+.foot{color:#5f6779;font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:720px){
+ h1{font-size:24px}.grid2,.tiers,.steps{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<span class="badge">LIVE PROTOTYPE · BUILT FOR AVALON FINANCE</span>
+<h1>Avalon Finance · TVL Watch</h1>
+<div class="sub">Telegram monitoring bot for your team & community · Lending · data as of Nov 28, 2026 12:00 UTC</div>
+
+<div class="insight">In the last 90 days this bot would have flagged 7 moves of ±15% or more — biggest: -30.6% on total TVL (Sep 1).</div>
+
+<div class="cards"><div class="card"><small>TVL</small><b>$851.9K</b></div><div class="card"><small>24h</small><b class="down">-9.1%</b></div><div class="card"><small>7d</small><b class="down">-5.5%</b></div><div class="card"><small>30d</small><b class="down">-30.0%</b></div><div class="card"><small>Category rank</small><b>#122</b> <span class="muted">/ 486</span></div></div>
+
+<div class="panel"><h2>TVL — last 90 days</h2><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="TVL last 90 days"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0,200 L0.0,68.2 L8.4,50.1 L16.9,172.1 L25.3,143.9 L33.8,115.7 L42.2,65.4 L50.7,66.0 L59.1,81.0 L67.6,76.0 L76.0,70.4 L84.4,76.1 L92.9,74.9 L101.3,85.0 L109.8,82.5 L118.2,77.3 L126.7,65.6 L135.1,88.1 L143.6,65.6 L152.0,73.2 L160.4,69.7 L168.9,54.2 L177.3,44.9 L185.8,83.4 L194.2,24.9 L202.7,24.0 L211.1,46.2 L219.6,38.6 L228.0,35.6 L236.4,44.0 L244.9,57.9 L253.3,98.4 L261.8,68.6 L270.2,63.8 L278.7,58.3 L287.1,70.8 L295.6,69.2 L304.0,49.3 L312.4,54.2 L320.9,44.0 L329.3,57.4 L337.8,52.0 L346.2,54.6 L354.7,53.0 L363.1,56.6 L371.6,68.8 L380.0,58.2 L388.4,92.6 L396.9,58.8 L405.3,62.2 L413.8,130.3 L422.2,62.2 L430.7,60.9 L439.1,64.6 L447.6,114.1 L456.0,67.1 L464.4,64.5 L472.9,73.6 L481.3,89.1 L489.8,85.1 L498.2,67.1 L506.7,83.3 L515.1,99.0 L523.6,94.3 L532.0,100.8 L540.4,117.8 L548.9,121.2 L557.3,112.1 L565.8,105.1 L574.2,180.3 L582.7,177.1 L591.1,185.1 L599.6,146.8 L608.0,126.3 L616.4,133.2 L624.9,152.5 L633.3,165.1 L641.8,173.7 L650.2,183.3 L658.7,177.7 L667.1,187.2 L675.6,158.4 L684.0,161.7 L692.4,168.3 L700.9,177.8 L709.3,172.3 L717.8,169.3 L726.2,174.1 L734.7,200.0 L743.1,169.1 L751.6,167.2 L760.0,192.8 L760,200 Z" fill="url(#g)"/><polyline points="0.0,68.2 8.4,50.1 16.9,172.1 25.3,143.9 33.8,115.7 42.2,65.4 50.7,66.0 59.1,81.0 67.6,76.0 76.0,70.4 84.4,76.1 92.9,74.9 101.3,85.0 109.8,82.5 118.2,77.3 126.7,65.6 135.1,88.1 143.6,65.6 152.0,73.2 160.4,69.7 168.9,54.2 177.3,44.9 185.8,83.4 194.2,24.9 202.7,24.0 211.1,46.2 219.6,38.6 228.0,35.6 236.4,44.0 244.9,57.9 253.3,98.4 261.8,68.6 270.2,63.8 278.7,58.3 287.1,70.8 295.6,69.2 304.0,49.3 312.4,54.2 320.9,44.0 329.3,57.4 337.8,52.0 346.2,54.6 354.7,53.0 363.1,56.6 371.6,68.8 380.0,58.2 388.4,92.6 396.9,58.8 405.3,62.2 413.8,130.3 422.2,62.2 430.7,60.9 439.1,64.6 447.6,114.1 456.0,67.1 464.4,64.5 472.9,73.6 481.3,89.1 489.8,85.1 498.2,67.1 506.7,83.3 515.1,99.0 523.6,94.3 532.0,100.8 540.4,117.8 548.9,121.2 557.3,112.1 565.8,105.1 574.2,180.3 582.7,177.1 591.1,185.1 599.6,146.8 608.0,126.3 616.4,133.2 624.9,152.5 633.3,165.1 641.8,173.7 650.2,183.3 658.7,177.7 667.1,187.2 675.6,158.4 684.0,161.7 692.4,168.3 700.9,177.8 709.3,172.3 717.8,169.3 726.2,174.1 734.7,200.0 743.1,169.1 751.6,167.2 760.0,192.8" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="574.2" cy="180.3" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="422.2" cy="62.2" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="413.8" cy="130.3" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="194.2" cy="24.9" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="42.2" cy="65.4" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><rect x="14.4" y="204" width="5" height="9" rx="1.5" fill="#f59e0b"/><circle cx="16.9" cy="172.1" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><text x="4" y="16" fill="#8b93a7" font-size="12">$1.41M</text><text x="4" y="194" fill="#8b93a7" font-size="12">$828.1K</text><text x="0" y="228" fill="#8b93a7" font-size="12">Jul 30</text><text x="760" y="228" fill="#8b93a7" font-size="12" text-anchor="end">Nov 28</text></svg>
+<div class="legend"><span>alert threshold: <b>±15%</b></span><span><i class="dot" style="background:#f87171"></i>drop alert</span><span><i class="dot" style="background:#34d399"></i>growth alert</span><span><i class="dot" style="background:#f59e0b;border-radius:2px"></i>per-chain alert</span></div></div>
+
+<div class="grid2">
+<div><h2>Alerts your team would have received</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>alerts · last 90 days, replayed on your real data</small></div></div><div class="tgbody"><div class="msg">🚨 Avalon Finance — total TVL -21.9%
+$1.14M → $893.4K (-$250.2K)
+Nov 6<span class="t">Nov 6</span></div><div class="msg">🚀 Avalon Finance — total TVL +21.4%
+$1.06M → $1.29M (+$226.4K)
+Oct 19<span class="t">Oct 19</span></div><div class="msg">🚨 Avalon Finance — total TVL -17.6%
+$1.29M → $1.06M (-$226.6K)
+Oct 18<span class="t">Oct 18</span></div><div class="msg">🚀 Avalon Finance — total TVL +16.0%
+$1.22M → $1.41M (+$194.7K)
+Sep 22<span class="t">Sep 22</span></div><div class="msg">🚀 Avalon Finance — total TVL +15.1%
+$1.11M → $1.28M (+$167.3K)
+Sep 4<span class="t">Sep 4</span></div><div class="msg">🚀 Avalon Finance — IoTeX TVL +46.8%
+$365.0K → $535.8K (+$170.8K)
+Sep 1<span class="t">Sep 1</span></div></div></div><p class="muted" style="margin:10px 0 0">+ 1 more in the last 90 days.</p></div>
+<div><h2>What lands in your Telegram</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>daily digest + commands</small></div></div><div class="tgbody"><div class="msg">📊 Avalon Finance — Daily TVL digest
+TVL $851.9K · 24h -9.1% · 7d -5.5% · 30d -30.0%
+Rank #122 of 486 in Lending
+
+By chain (7d):
+• IoTeX: $427.7K (+7.3%)
+• Binance: $171.8K (+2.9%)
+• Bitlayer: $73.6K (+0.6%)
+• Pharos: $55.0K (-0.0%)
+• Klaytn: $31.6K (+0.5%)
+
+— TVL Watch<span class="t">09:00</span></div><div class="msg cmd">/peers<span class="t">09:14</span></div><div class="msg">🏁 Lending — #122 of 486
+#120 Extra Finance Xlend — $923.3K (7d -6.3%)
+#121 Larix — $901.6K (7d +3.3%)
+▶ #122 Avalon Finance — $851.9K (7d -3.7%)
+#123 Hyperbeat USD — $842.1K (7d -12.9%)
+#124 Mendi Finance — $784.2K (7d +0.9%)<span class="t">09:14</span></div></div></div></div>
+</div>
+<br>
+
+<div class="panel"><h2>TVL by chain</h2>
+<table><tr><th>Chain</th><th class="r">TVL</th><th class="hide-m">Share</th><th class="r">7d</th><th class="r">30d</th><th class="hide-m r">30d trend</th></tr><tr><td>IoTeX</td><td class="r">$427.7K</td><td class="hide-m"><div class="bar"><i style="width:50%"></i></div></td><td class="r up">+7.3%</td><td class="r down">-32.4%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,4.9 7.3,3.8 11.0,6.6 14.7,11.2 18.3,11.4 22.0,9.6 25.7,8.0 29.3,11.8 33.0,10.7 36.7,12.9 40.3,14.8 44.0,13.2 47.7,14.4 51.3,15.1 55.0,20.0 58.7,21.3 62.3,21.5 66.0,20.2 69.7,24.5 73.3,20.1 77.0,21.0 80.7,22.4 84.3,25.0 88.0,23.4 91.7,23.1 95.3,24.6 99.0,23.9 102.7,22.4 106.3,22.3 110.0,22.3" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Binance</td><td class="r">$171.8K</td><td class="hide-m"><div class="bar"><i style="width:20%"></i></div></td><td class="r up">+2.9%</td><td class="r down">-25.7%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,4.3 7.3,4.7 11.0,4.7 14.7,4.3 18.3,4.7 22.0,4.1 25.7,3.5 29.3,25.0 33.0,25.0 36.7,25.0 40.3,5.4 44.0,5.3 47.7,5.7 51.3,5.5 55.0,6.6 58.7,7.5 62.3,8.2 66.0,8.7 69.7,8.7 73.3,8.9 77.0,9.3 80.7,9.6 84.3,10.6 88.0,10.2 91.7,9.8 95.3,9.9 99.0,10.4 102.7,10.3 106.3,9.9 110.0,10.0" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Bitlayer</td><td class="r">$73.6K</td><td class="hide-m"><div class="bar"><i style="width:9%"></i></div></td><td class="r up">+0.6%</td><td class="r down">-25.3%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,6.8 7.3,6.7 11.0,6.5 14.7,6.0 18.3,7.0 22.0,7.1 25.7,3.4 29.3,7.9 33.0,8.1 36.7,8.1 40.3,9.0 44.0,9.0 47.7,10.3 51.3,10.0 55.0,12.8 58.7,15.8 62.3,21.1 66.0,19.0 69.7,19.1 73.3,19.5 77.0,21.4 80.7,22.0 84.3,25.0 88.0,23.7 91.7,22.8 95.3,22.6 99.0,24.5 102.7,23.2 106.3,23.3 110.0,24.6" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Pharos</td><td class="r">$55.0K</td><td class="hide-m"><div class="bar"><i style="width:6%"></i></div></td><td class="r down">-0.0%</td><td class="r up">+0.0%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,3.0 7.3,3.0 11.0,3.0 14.7,3.0 18.3,3.0 22.0,3.0 25.7,3.0 29.3,3.0 33.0,3.0 36.7,3.0 40.3,3.0 44.0,3.0 47.7,3.0 51.3,25.0 55.0,25.0 58.7,25.0 62.3,25.0 66.0,25.0 69.7,25.0 73.3,3.0 77.0,3.0 80.7,3.0 84.3,3.0 88.0,3.0 91.7,3.0 95.3,3.0 99.0,3.0 102.7,3.0 106.3,3.0 110.0,3.0" fill="none" stroke="#34d399" stroke-width="1.8"/></svg></td></tr><tr><td>Klaytn</td><td class="r">$31.6K</td><td class="hide-m"><div class="bar"><i style="width:4%"></i></div></td><td class="r up">+0.5%</td><td class="r down">-5.6%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,9.3 7.3,6.2 11.0,4.8 14.7,6.5 18.3,9.1 22.0,8.7 25.7,3.3 29.3,10.8 33.0,7.9 36.7,9.5 40.3,14.2 44.0,11.9 47.7,11.6 51.3,11.4 55.0,11.3 58.7,14.4 62.3,23.4 66.0,19.3 69.7,19.7 73.3,18.3 77.0,19.8 80.7,20.6 84.3,25.0 88.0,23.8 91.7,24.5 95.3,22.1 99.0,24.4 102.7,23.0 106.3,23.1 110.0,23.4" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Merlin</td><td class="r">$29.9K</td><td class="hide-m"><div class="bar"><i style="width:4%"></i></div></td><td class="r down">-74.1%</td><td class="r down">-62.9%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,11.7 3.7,14.9 7.3,12.7 11.0,11.0 14.7,13.8 18.3,14.8 22.0,13.5 25.7,14.9 29.3,11.5 33.0,11.9 36.7,12.6 40.3,24.3 44.0,11.8 47.7,12.6 51.3,13.7 55.0,7.4 58.7,7.6 62.3,10.9 66.0,9.3 69.7,5.8 73.3,6.5 77.0,5.1 80.7,5.9 84.3,3.0 88.0,4.2 91.7,4.0 95.3,3.8 99.0,25.0 102.7,4.4 106.3,3.8 110.0,24.3" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Arbitrum</td><td class="r">$26.4K</td><td class="hide-m"><div class="bar"><i style="width:3%"></i></div></td><td class="r up">+1.9%</td><td class="r down">-27.3%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,4.6 7.3,5.1 11.0,5.1 14.7,4.8 18.3,5.2 22.0,4.6 25.7,3.7 29.3,24.9 33.0,25.0 36.7,25.0 40.3,6.3 44.0,6.1 47.7,6.9 51.3,6.7 55.0,8.0 58.7,9.4 62.3,10.6 66.0,11.0 69.7,10.9 73.3,11.1 77.0,11.7 80.7,12.2 84.3,13.6 88.0,13.1 91.7,12.5 95.3,12.6 99.0,13.3 102.7,13.1 106.3,12.8 110.0,13.1" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>BOB</td><td class="r">$9.7K</td><td class="hide-m"><div class="bar"><i style="width:2%"></i></div></td><td class="r up">+0.2%</td><td class="r down">-26.7%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,6.4 7.3,7.0 11.0,6.8 14.7,5.7 18.3,6.7 22.0,6.7 25.7,3.1 29.3,7.7 33.0,7.9 36.7,7.9 40.3,8.8 44.0,8.8 47.7,10.1 51.3,9.8 55.0,12.6 58.7,15.6 62.3,21.0 66.0,19.1 69.7,19.0 73.3,19.4 77.0,21.3 80.7,21.9 84.3,25.0 88.0,23.6 91.7,22.8 95.3,22.6 99.0,24.1 102.7,23.2 106.3,23.3 110.0,24.9" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Sonic</td><td class="r">$8.1K</td><td class="hide-m"><div class="bar"><i style="width:2%"></i></div></td><td class="r up">+1.0%</td><td class="r down">-30.1%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,6.7 7.3,7.4 11.0,7.9 14.7,7.9 18.3,9.1 22.0,9.0 25.7,5.6 29.3,11.5 33.0,11.6 36.7,11.9 40.3,11.3 44.0,10.6 47.7,11.7 51.3,11.7 55.0,12.9 58.7,14.8 62.3,19.7 66.0,19.0 69.7,18.7 73.3,19.1 77.0,20.8 80.7,21.9 84.3,25.0 88.0,24.1 91.7,23.5 95.3,23.1 99.0,24.5 102.7,23.5 106.3,23.6 110.0,24.5" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Base</td><td class="r">$7.8K</td><td class="hide-m"><div class="bar"><i style="width:2%"></i></div></td><td class="r up">+3.3%</td><td class="r down">-25.5%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,4.2 7.3,4.5 11.0,4.5 14.7,4.2 18.3,4.4 22.0,3.8 25.7,3.4 29.3,25.0 33.0,25.0 36.7,25.0 40.3,5.0 44.0,4.9 47.7,5.3 51.3,5.1 55.0,6.1 58.7,6.8 62.3,7.2 66.0,7.8 69.7,7.8 73.3,8.0 77.0,8.3 80.7,8.6 84.3,9.4 88.0,9.1 91.7,8.6 95.3,8.8 99.0,9.2 102.7,9.1 106.3,8.8 110.0,8.8" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr></table></div>
+
+<div class="panel"><h2>Competitive position — Lending</h2><table><tr><th>Rank</th><th>Protocol</th><th class="r">TVL</th><th class="r">7d</th></tr><tr class=""><td>#119</td><td>LendFlare</td><td class="r">$953.7K</td><td class="r up">+1.2%</td></tr><tr class=""><td>#120</td><td>Extra Finance Xlend</td><td class="r">$923.3K</td><td class="r down">-6.3%</td></tr><tr class=""><td>#121</td><td>Larix</td><td class="r">$901.6K</td><td class="r up">+3.3%</td></tr><tr class="me"><td>#122</td><td>Avalon Finance</td><td class="r">$851.9K</td><td class="r down">-3.7%</td></tr><tr class=""><td>#123</td><td>Hyperbeat USD</td><td class="r">$842.1K</td><td class="r down">-12.9%</td></tr><tr class=""><td>#124</td><td>Mendi Finance</td><td class="r">$784.2K</td><td class="r up">+0.9%</td></tr><tr class=""><td>#125</td><td>Bastion</td><td class="r">$765.1K</td><td class="r up">+3.2%</td></tr></table><p class="muted" style="margin:10px 0 0;font-size:13px">The bot pings your team the moment a competitor overtakes you — or you overtake them.</p></div>
+
+<h2>Packages</h2>
+<div class="tiers">
+<div class="tier"><div>Starter</div><div class="price">$900 <span>one-off</span></div><ul>
+<li>Bot live in your group or channel</li><li>Daily digest + instant ±15% alerts (total & per chain), threshold tuned to your volatility</li>
+<li>Competitor rank alerts</li><li>/tvl /chains /peers commands</li><li>You own the code · Docker deploy in 1 command</li></ul></div>
+<div class="tier hot"><span class="tag">MOST CHOSEN</span><div>Pro</div><div class="price">$1,500 <span>one-off</span></div><ul>
+<li>Everything in Starter</li><li>Custom whale / pool / contract-event alerts</li>
+<li>Docs Q&amp;A assistant for your community chat</li><li>Custom thresholds & multiple chats</li></ul></div>
+<div class="tier"><div>Care</div><div class="price">$250 <span>/ month, optional</span></div><ul>
+<li>Managed hosting & uptime monitoring</li><li>Fixes when data sources change</li><li>New alerts on request</li><li>Cancel anytime</li></ul></div>
+</div>
+<br>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1</b>Reply to the message you got with this link</div>
+<div class="step"><b>2</b>Bot running in your private test group within 24h</div>
+<div class="step"><b>3</b>Pay only after you've seen it working (USDC/USDT · Base, Arbitrum)</div>
+<div class="step"><b>4</b>Code + deploy handed over, or we host it for you</div>
+</div>
+<br>
+
+<div class="cta">Want this live for <b>Avalon Finance</b>? Just reply in the Telegram chat where you received this link.</div>
+<div class="foot">Prototype generated from public DefiLlama data. Alerts above are a replay of real day-over-day moves on your TVL.</div>
 </div></body></html>
