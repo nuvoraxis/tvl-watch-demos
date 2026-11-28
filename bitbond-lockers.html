@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bitbond Lockers — TVL Watch prototype</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bitbond Lockers — TVL Watch prototype">
+<meta property="og:description" content="In the last 90 days this bot would have flagged 9 moves of ±7.5% or more — biggest: -92.3% on total TVL (Sep 18).">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="In the last 90 days this bot would have flagged 9 moves of ±7.5% or more — biggest: -92.3% on total TVL (Sep 18).">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e17;color:#e6e8ef;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1c2340;color:#a5b4fc;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;letter-spacing:.3px}
+h1{font-size:30px;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:#8b93a7;font-size:14px}
+.insight{margin:20px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;font-size:16px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.card{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:12px 14px}
+.card small{display:block;color:#8b93a7;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.card b{font-size:20px}
+.up{color:#34d399}.down{color:#f87171}.muted{color:#8b93a7}
+.panel{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;margin-bottom:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#8b93a7;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:#8b93a7;font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px 8px}
+td{padding:9px 6px;border-top:1px solid #1f2742}
+.r{text-align:right}
+.bar{height:6px;background:#1f2742;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:#6366f1}
+tr.me td{background:#1c2340;font-weight:700}
+.tgwin{background:#17212b;border-radius:14px;overflow:hidden;border:1px solid #22303e}
+.tghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c3a;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.tghead small{color:#7f91a4;display:block;font-size:12px}
+.tgbody{padding:14px;display:flex;flex-direction:column;gap:10px;background:#0e1621}
+.msg{align-self:flex-start;max-width:92%;background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px 6px;white-space:pre-wrap;font-size:14px}
+.msg.cmd{align-self:flex-end;background:#2b5278;border-radius:12px 12px 4px 12px}
+.msg .t{display:block;text-align:right;color:#6d7f8f;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;position:relative}
+.tier.hot{border-color:#6366f1;box-shadow:0 0 0 1px #6366f1 inset}
+.tier .tag{position:absolute;top:-10px;right:14px;background:#6366f1;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.price{font-size:26px;font-weight:800;margin:4px 0 10px}
+.price span{font-size:13px;color:#8b93a7;font-weight:500}
+.tier ul{margin:0;padding-left:18px;color:#c7cbd6;font-size:14px}
+.tier li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:14px;font-size:14px}
+.step b{display:block;color:#a5b4fc;font-size:22px}
+.cta{text-align:center;padding:22px;border-radius:14px;background:#121829;border:1px dashed #4338ca;font-size:16px}
+.foot{color:#5f6779;font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:720px){
+ h1{font-size:24px}.grid2,.tiers,.steps{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<span class="badge">LIVE PROTOTYPE · BUILT FOR BITBOND LOCKERS</span>
+<h1>Bitbond Lockers · TVL Watch</h1>
+<div class="sub">Telegram monitoring bot for your team & community · Token Locker · data as of Nov 28, 2026 17:58 UTC</div>
+
+<div class="insight">In the last 90 days this bot would have flagged 9 moves of ±7.5% or more — biggest: -92.3% on total TVL (Sep 18).</div>
+
+<div class="cards"><div class="card"><small>TVL</small><b>$202.3K</b></div><div class="card"><small>24h</small><b class="down">-0.6%</b></div><div class="card"><small>7d</small><b class="up">+1.4%</b></div><div class="card"><small>30d</small><b class="down">-32.3%</b></div><div class="card"><small>Category rank</small><b>#12</b> <span class="muted">/ 20</span></div></div>
+
+<div class="panel"><h2>TVL — last 90 days</h2><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="TVL last 90 days"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0,200 L0.0,24.0 L8.4,38.2 L16.9,33.9 L25.3,51.7 L33.8,74.3 L42.2,62.7 L50.7,76.9 L59.1,76.0 L67.6,74.7 L76.0,80.4 L84.4,85.1 L92.9,88.9 L101.3,90.0 L109.8,87.7 L118.2,83.2 L126.7,87.2 L135.1,70.7 L143.6,81.3 L152.0,80.8 L160.4,196.9 L168.9,196.5 L177.3,196.5 L185.8,196.6 L194.2,196.4 L202.7,196.4 L211.1,196.5 L219.6,196.5 L228.0,196.5 L236.4,196.5 L244.9,196.4 L253.3,196.5 L261.8,196.5 L270.2,196.5 L278.7,196.4 L287.1,196.5 L295.6,196.4 L304.0,196.3 L312.4,196.4 L320.9,196.4 L329.3,196.5 L337.8,196.8 L346.2,196.7 L354.7,196.7 L363.1,196.7 L371.6,196.9 L380.0,196.7 L388.4,196.9 L396.9,196.9 L405.3,196.9 L413.8,197.0 L422.2,196.9 L430.7,196.9 L439.1,196.8 L447.6,196.8 L456.0,196.9 L464.4,196.9 L472.9,196.9 L481.3,196.9 L489.8,197.0 L498.2,196.8 L506.7,196.7 L515.1,197.3 L523.6,197.1 L532.0,197.1 L540.4,197.1 L548.9,197.2 L557.3,197.1 L565.8,196.9 L574.2,197.2 L582.7,197.2 L591.1,197.2 L599.6,197.3 L608.0,197.4 L616.4,197.5 L624.9,199.0 L633.3,199.1 L641.8,199.3 L650.2,199.7 L658.7,199.5 L667.1,199.6 L675.6,199.5 L684.0,199.6 L692.4,199.7 L700.9,200.0 L709.3,199.9 L717.8,199.8 L726.2,199.9 L734.7,199.9 L743.1,199.9 L751.6,199.9 L760.0,199.9 L760,200 Z" fill="url(#g)"/><polyline points="0.0,24.0 8.4,38.2 16.9,33.9 25.3,51.7 33.8,74.3 42.2,62.7 50.7,76.9 59.1,76.0 67.6,74.7 76.0,80.4 84.4,85.1 92.9,88.9 101.3,90.0 109.8,87.7 118.2,83.2 126.7,87.2 135.1,70.7 143.6,81.3 152.0,80.8 160.4,196.9 168.9,196.5 177.3,196.5 185.8,196.6 194.2,196.4 202.7,196.4 211.1,196.5 219.6,196.5 228.0,196.5 236.4,196.5 244.9,196.4 253.3,196.5 261.8,196.5 270.2,196.5 278.7,196.4 287.1,196.5 295.6,196.4 304.0,196.3 312.4,196.4 320.9,196.4 329.3,196.5 337.8,196.8 346.2,196.7 354.7,196.7 363.1,196.7 371.6,196.9 380.0,196.7 388.4,196.9 396.9,196.9 405.3,196.9 413.8,197.0 422.2,196.9 430.7,196.9 439.1,196.8 447.6,196.8 456.0,196.9 464.4,196.9 472.9,196.9 481.3,196.9 489.8,197.0 498.2,196.8 506.7,196.7 515.1,197.3 523.6,197.1 532.0,197.1 540.4,197.1 548.9,197.2 557.3,197.1 565.8,196.9 574.2,197.2 582.7,197.2 591.1,197.2 599.6,197.3 608.0,197.4 616.4,197.5 624.9,199.0 633.3,199.1 641.8,199.3 650.2,199.7 658.7,199.5 667.1,199.6 675.6,199.5 684.0,199.6 692.4,199.7 700.9,200.0 709.3,199.9 717.8,199.8 726.2,199.9 734.7,199.9 743.1,199.9 751.6,199.9 760.0,199.9" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/><circle cx="624.9" cy="199.0" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="160.4" cy="196.9" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="143.6" cy="81.3" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="135.1" cy="70.7" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="50.7" cy="76.9" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="42.2" cy="62.7" r="5.5" fill="#34d399" stroke="#121829" stroke-width="2"/><circle cx="33.8" cy="74.3" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="25.3" cy="51.7" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><circle cx="8.4" cy="38.2" r="5.5" fill="#f87171" stroke="#121829" stroke-width="2"/><text x="4" y="16" fill="#8b93a7" font-size="12">$5.56M</text><text x="4" y="194" fill="#8b93a7" font-size="12">$199.5K</text><text x="0" y="228" fill="#8b93a7" font-size="12">Aug 30</text><text x="760" y="228" fill="#8b93a7" font-size="12" text-anchor="end">Nov 28</text></svg>
+<div class="legend"><span>alert threshold: <b>±7.5%</b></span><span><i class="dot" style="background:#f87171"></i>drop alert</span><span><i class="dot" style="background:#34d399"></i>growth alert</span><span><i class="dot" style="background:#f59e0b;border-radius:2px"></i>per-chain alert</span></div></div>
+
+<div class="grid2">
+<div><h2>Alerts your team would have received</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>alerts · last 90 days, replayed on your real data</small></div></div><div class="tgbody"><div class="msg">🚨 Bitbond Lockers — total TVL -15.7%
+$274.5K → $231.4K (-$43.1K)
+Nov 12<span class="t">Nov 12</span></div><div class="msg">🚨 Bitbond Lockers — total TVL -92.3%
+$3.83M → $295.2K (-$3.53M)
+Sep 18<span class="t">Sep 18</span></div><div class="msg">🚨 Bitbond Lockers — total TVL -7.8%
+$4.14M → $3.81M (-$322.5K)
+Sep 16<span class="t">Sep 16</span></div><div class="msg">🚀 Bitbond Lockers — total TVL +13.8%
+$3.63M → $4.14M (+$502.5K)
+Sep 15<span class="t">Sep 15</span></div><div class="msg">🚨 Bitbond Lockers — total TVL -9.9%
+$4.38M → $3.95M (-$433.6K)
+Sep 5<span class="t">Sep 5</span></div><div class="msg">🚀 Bitbond Lockers — total TVL +8.8%
+$4.03M → $4.38M (+$355.3K)
+Sep 4<span class="t">Sep 4</span></div></div></div><p class="muted" style="margin:10px 0 0">+ 3 more in the last 90 days.</p></div>
+<div><h2>What lands in your Telegram</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>daily digest + commands</small></div></div><div class="tgbody"><div class="msg">📊 Bitbond Lockers — Daily TVL digest
+TVL $202.3K · 24h -0.6% · 7d +1.4% · 30d -32.3%
+Rank #12 of 20 in Token Locker
+
+By chain (7d):
+• Binance: $141.9K (+1.4%)
+• Base: $38.1K (+0.5%)
+• Ethereum: $22.3K (+3.0%)
+
+— TVL Watch<span class="t">09:00</span></div><div class="msg cmd">/peers<span class="t">09:14</span></div><div class="msg">🏁 Token Locker — #12 of 20
+#10 UNCX Network Solana — $277.8K (7d -3.7%)
+#11 GoPlus Locker V2 — $254.7K (7d -1.9%)
+▶ #12 Bitbond Lockers — $202.3K (7d +0.2%)
+#13 DaVinciGraph — $182.3K (7d n/a)
+#14 Titan Locker — $75.1K (7d -3.7%)<span class="t">09:14</span></div></div></div></div>
+</div>
+<br>
+
+<div class="panel"><h2>TVL by chain</h2>
+<table><tr><th>Chain</th><th class="r">TVL</th><th class="hide-m">Share</th><th class="r">7d</th><th class="r">30d</th><th class="hide-m r">30d trend</th></tr><tr><td>Binance</td><td class="r">$141.9K</td><td class="hide-m"><div class="bar"><i style="width:70%"></i></div></td><td class="r up">+1.4%</td><td class="r down">-20.2%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.0 3.7,10.7 7.3,8.4 11.0,8.8 14.7,8.1 18.3,9.4 22.0,9.1 25.7,7.0 29.3,10.1 33.0,9.8 36.7,9.6 40.3,10.3 44.0,10.3 47.7,11.2 51.3,11.5 55.0,13.5 58.7,15.7 62.3,20.6 66.0,19.4 69.7,19.9 73.3,19.2 77.0,20.5 80.7,21.1 84.3,25.0 88.0,24.0 91.7,23.0 95.3,23.6 99.0,24.6 102.7,23.6 106.3,23.7 110.0,23.9" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Base</td><td class="r">$38.1K</td><td class="hide-m"><div class="bar"><i style="width:19%"></i></div></td><td class="r up">+0.5%</td><td class="r down">-57.5%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,3.2 3.7,3.6 7.3,3.5 11.0,3.5 14.7,3.5 18.3,3.5 22.0,3.4 25.7,3.0 29.3,3.6 33.0,3.6 36.7,3.6 40.3,3.8 44.0,5.4 47.7,5.6 51.3,23.6 55.0,23.8 58.7,24.1 62.3,24.6 66.0,24.4 69.7,24.4 73.3,24.4 77.0,24.5 80.7,24.6 84.3,25.0 88.0,24.8 91.7,24.7 95.3,24.7 99.0,24.9 102.7,24.8 106.3,24.8 110.0,24.9" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Ethereum</td><td class="r">$22.3K</td><td class="hide-m"><div class="bar"><i style="width:11%"></i></div></td><td class="r up">+3.0%</td><td class="r down">-28.7%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,4.0 3.7,7.6 7.3,7.1 11.0,7.0 14.7,5.0 18.3,6.9 22.0,5.9 25.7,3.0 29.3,8.4 33.0,9.0 36.7,9.1 40.3,11.7 44.0,11.2 47.7,13.5 51.3,13.3 55.0,13.9 58.7,16.7 62.3,21.2 66.0,18.7 69.7,19.0 73.3,18.9 77.0,20.1 80.7,20.9 84.3,25.0 88.0,23.3 91.7,21.8 95.3,22.2 99.0,23.2 102.7,22.3 106.3,22.5 110.0,23.6" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr></table></div>
+
+<div class="panel"><h2>Competitive position — Token Locker</h2><table><tr><th>Rank</th><th>Protocol</th><th class="r">TVL</th><th class="r">7d</th></tr><tr class=""><td>#9</td><td>HoodLock</td><td class="r">$294.2K</td><td class="r down">-9.2%</td></tr><tr class=""><td>#10</td><td>UNCX Network Solana</td><td class="r">$277.8K</td><td class="r down">-3.7%</td></tr><tr class=""><td>#11</td><td>GoPlus Locker V2</td><td class="r">$254.7K</td><td class="r down">-1.9%</td></tr><tr class="me"><td>#12</td><td>Bitbond Lockers</td><td class="r">$202.3K</td><td class="r up">+0.2%</td></tr><tr class=""><td>#13</td><td>DaVinciGraph</td><td class="r">$182.3K</td><td class="r muted">n/a</td></tr><tr class=""><td>#14</td><td>Titan Locker</td><td class="r">$75.1K</td><td class="r down">-3.7%</td></tr><tr class=""><td>#15</td><td>Coinscope</td><td class="r">$12.9K</td><td class="r up">+4.4%</td></tr></table><p class="muted" style="margin:10px 0 0;font-size:13px">The bot pings your team the moment a competitor overtakes you — or you overtake them.</p></div>
+
+<h2>Packages</h2>
+<div class="tiers">
+<div class="tier"><div>Starter</div><div class="price">$900 <span>one-off</span></div><ul>
+<li>Bot live in your group or channel</li><li>Daily digest + instant ±7.5% alerts (total & per chain), threshold tuned to your volatility</li>
+<li>Competitor rank alerts</li><li>/tvl /chains /peers commands</li><li>You own the code · Docker deploy in 1 command</li></ul></div>
+<div class="tier hot"><span class="tag">MOST CHOSEN</span><div>Pro</div><div class="price">$1,500 <span>one-off</span></div><ul>
+<li>Everything in Starter</li><li>Custom whale / pool / contract-event alerts</li>
+<li>Docs Q&amp;A assistant for your community chat</li><li>Custom thresholds & multiple chats</li></ul></div>
+<div class="tier"><div>Care</div><div class="price">$250 <span>/ month, optional</span></div><ul>
+<li>Managed hosting & uptime monitoring</li><li>Fixes when data sources change</li><li>New alerts on request</li><li>Cancel anytime</li></ul></div>
+</div>
+<br>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1</b>Reply to the message you got with this link</div>
+<div class="step"><b>2</b>Bot running in your private test group within 24h</div>
+<div class="step"><b>3</b>Pay only after you've seen it working (USDC/USDT · Base, Arbitrum)</div>
+<div class="step"><b>4</b>Code + deploy handed over, or we host it for you</div>
+</div>
+<br>
+
+<div class="cta">Want this live for <b>Bitbond Lockers</b>? Just reply in the Telegram chat where you received this link.</div>
+<div class="foot">Prototype generated from public DefiLlama data. Alerts above are a replay of real day-over-day moves on your TVL.</div>
+</div></body></html>

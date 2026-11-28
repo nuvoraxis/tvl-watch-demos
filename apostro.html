@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Apostro — TVL Watch prototype</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apostro — TVL Watch prototype">
+<meta property="og:description" content="Total TVL has been calm for 90 days — but Base moved +1.5% in the last 30 days.">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Total TVL has been calm for 90 days — but Base moved +1.5% in the last 30 days.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e17;color:#e6e8ef;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#1c2340;color:#a5b4fc;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;letter-spacing:.3px}
+h1{font-size:30px;margin:10px 0 2px}
+h2{font-size:18px;margin:0 0 12px}
+.sub{color:#8b93a7;font-size:14px}
+.insight{margin:20px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;font-size:16px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.card{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:12px 14px}
+.card small{display:block;color:#8b93a7;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.card b{font-size:20px}
+.up{color:#34d399}.down{color:#f87171}.muted{color:#8b93a7}
+.panel{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;margin-bottom:18px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#8b93a7;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:#8b93a7;font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:0 6px 8px}
+td{padding:9px 6px;border-top:1px solid #1f2742}
+.r{text-align:right}
+.bar{height:6px;background:#1f2742;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:#6366f1}
+tr.me td{background:#1c2340;font-weight:700}
+.tgwin{background:#17212b;border-radius:14px;overflow:hidden;border:1px solid #22303e}
+.tghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c3a;font-size:14px}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.tghead small{color:#7f91a4;display:block;font-size:12px}
+.tgbody{padding:14px;display:flex;flex-direction:column;gap:10px;background:#0e1621}
+.msg{align-self:flex-start;max-width:92%;background:#182533;border-radius:12px 12px 12px 4px;padding:9px 12px 6px;white-space:pre-wrap;font-size:14px}
+.msg.cmd{align-self:flex-end;background:#2b5278;border-radius:12px 12px 4px 12px}
+.msg .t{display:block;text-align:right;color:#6d7f8f;font-size:11px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:#121829;border:1px solid #1f2742;border-radius:14px;padding:18px;position:relative}
+.tier.hot{border-color:#6366f1;box-shadow:0 0 0 1px #6366f1 inset}
+.tier .tag{position:absolute;top:-10px;right:14px;background:#6366f1;color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.price{font-size:26px;font-weight:800;margin:4px 0 10px}
+.price span{font-size:13px;color:#8b93a7;font-weight:500}
+.tier ul{margin:0;padding-left:18px;color:#c7cbd6;font-size:14px}
+.tier li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:#121829;border:1px solid #1f2742;border-radius:12px;padding:14px;font-size:14px}
+.step b{display:block;color:#a5b4fc;font-size:22px}
+.cta{text-align:center;padding:22px;border-radius:14px;background:#121829;border:1px dashed #4338ca;font-size:16px}
+.foot{color:#5f6779;font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:720px){
+ h1{font-size:24px}.grid2,.tiers,.steps{grid-template-columns:1fr}
+ .hide-m{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<span class="badge">LIVE PROTOTYPE · BUILT FOR APOSTRO</span>
+<h1>Apostro · TVL Watch</h1>
+<div class="sub">Telegram monitoring bot for your team & community · Risk Curators · data as of Nov 28, 2026 17:58 UTC</div>
+
+<div class="insight">Total TVL has been calm for 90 days — but Base moved +1.5% in the last 30 days.</div>
+
+<div class="cards"><div class="card"><small>TVL</small><b>$207.8K</b></div><div class="card"><small>24h</small><b class="down">-0.1%</b></div><div class="card"><small>7d</small><b class="up">+0.5%</b></div><div class="card"><small>30d</small><b class="down">-0.9%</b></div><div class="card"><small>Category rank</small><b>#64</b> <span class="muted">/ 97</span></div></div>
+
+<div class="panel"><h2>TVL — last 90 days</h2><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="TVL last 90 days"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".38"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><path d="M0,200 L0.0,62.5 L8.4,138.9 L16.9,59.1 L25.3,120.5 L33.8,122.1 L42.2,51.3 L50.7,100.4 L59.1,27.9 L67.6,24.0 L76.0,61.1 L84.4,35.7 L92.9,55.2 L101.3,68.2 L109.8,80.1 L118.2,69.3 L126.7,74.2 L135.1,99.1 L143.6,130.2 L152.0,134.2 L160.4,114.7 L168.9,119.3 L177.3,131.7 L185.8,116.5 L194.2,138.7 L202.7,137.3 L211.1,134.2 L219.6,142.8 L228.0,146.1 L236.4,142.4 L244.9,149.3 L253.3,143.5 L261.8,131.5 L270.2,141.4 L278.7,141.0 L287.1,122.5 L295.6,122.5 L304.0,109.3 L312.4,158.2 L320.9,155.8 L329.3,111.9 L337.8,109.6 L346.2,152.1 L354.7,130.7 L363.1,142.3 L371.6,102.0 L380.0,130.3 L388.4,65.3 L396.9,80.8 L405.3,55.0 L413.8,61.6 L422.2,68.8 L430.7,89.7 L439.1,84.1 L447.6,112.2 L456.0,57.9 L464.4,85.7 L472.9,85.7 L481.3,89.8 L489.8,77.0 L498.2,73.7 L506.7,59.3 L515.1,63.7 L523.6,51.9 L532.0,47.4 L540.4,48.6 L548.9,54.5 L557.3,42.9 L565.8,30.3 L574.2,173.0 L582.7,160.5 L591.1,171.9 L599.6,171.3 L608.0,169.2 L616.4,177.9 L624.9,194.0 L633.3,189.3 L641.8,200.0 L650.2,178.7 L658.7,187.7 L667.1,180.6 L675.6,161.7 L684.0,153.1 L692.4,145.9 L700.9,148.5 L709.3,138.2 L717.8,132.1 L726.2,135.9 L734.7,136.8 L743.1,124.3 L751.6,110.5 L760.0,117.4 L760,200 Z" fill="url(#g)"/><polyline points="0.0,62.5 8.4,138.9 16.9,59.1 25.3,120.5 33.8,122.1 42.2,51.3 50.7,100.4 59.1,27.9 67.6,24.0 76.0,61.1 84.4,35.7 92.9,55.2 101.3,68.2 109.8,80.1 118.2,69.3 126.7,74.2 135.1,99.1 143.6,130.2 152.0,134.2 160.4,114.7 168.9,119.3 177.3,131.7 185.8,116.5 194.2,138.7 202.7,137.3 211.1,134.2 219.6,142.8 228.0,146.1 236.4,142.4 244.9,149.3 253.3,143.5 261.8,131.5 270.2,141.4 278.7,141.0 287.1,122.5 295.6,122.5 304.0,109.3 312.4,158.2 320.9,155.8 329.3,111.9 337.8,109.6 346.2,152.1 354.7,130.7 363.1,142.3 371.6,102.0 380.0,130.3 388.4,65.3 396.9,80.8 405.3,55.0 413.8,61.6 422.2,68.8 430.7,89.7 439.1,84.1 447.6,112.2 456.0,57.9 464.4,85.7 472.9,85.7 481.3,89.8 489.8,77.0 498.2,73.7 506.7,59.3 515.1,63.7 523.6,51.9 532.0,47.4 540.4,48.6 548.9,54.5 557.3,42.9 565.8,30.3 574.2,173.0 582.7,160.5 591.1,171.9 599.6,171.3 608.0,169.2 616.4,177.9 624.9,194.0 633.3,189.3 641.8,200.0 650.2,178.7 658.7,187.7 667.1,180.6 675.6,161.7 684.0,153.1 692.4,145.9 700.9,148.5 709.3,138.2 717.8,132.1 726.2,135.9 734.7,136.8 743.1,124.3 751.6,110.5 760.0,117.4" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linejoin="round"/><text x="4" y="16" fill="#8b93a7" font-size="12">$211.0K</text><text x="4" y="194" fill="#8b93a7" font-size="12">$205.0K</text><text x="0" y="228" fill="#8b93a7" font-size="12">Aug 30</text><text x="760" y="228" fill="#8b93a7" font-size="12" text-anchor="end">Nov 28</text></svg>
+<div class="legend"><span>alert threshold: <b>±5%</b></span><span><i class="dot" style="background:#f87171"></i>drop alert</span><span><i class="dot" style="background:#34d399"></i>growth alert</span><span><i class="dot" style="background:#f59e0b;border-radius:2px"></i>per-chain alert</span></div></div>
+
+<div class="grid2">
+<div><h2>Alerts your team would have received</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>alerts · last 90 days, replayed on your real data</small></div></div><div class="tgbody"><div class="msg">✅ No ±5% day moves in the last 90 days — the bot stays silent until something actually happens.<span class="t">90d</span></div></div></div></div>
+<div><h2>What lands in your Telegram</h2><div class="tgwin"><div class="tghead"><div class="ava">TW</div><div><b>TVL Watch</b><small>daily digest + commands</small></div></div><div class="tgbody"><div class="msg">📊 Apostro — Daily TVL digest
+TVL $207.8K · 24h -0.1% · 7d +0.5% · 30d -0.9%
+Rank #64 of 97 in Risk Curators
+
+By chain (7d):
+• Ethereum: $169.8K (+0.4%)
+• Base: $23.1K (+1.4%)
+• Binance: $14.9K (+1.0%)
+
+— TVL Watch<span class="t">09:00</span></div><div class="msg cmd">/peers<span class="t">09:14</span></div><div class="msg">🏁 Risk Curators — #64 of 97
+#62 Nysa — $245.8K (7d +32.3%)
+#63 Telos Consilium — $237.0K (7d +0.1%)
+▶ #64 Apostro — $207.8K (7d +0.4%)
+#65 Cassa — $114.2K (7d -0.1%)
+#66 B.Protocol Curator — $97.9K (7d -0.6%)<span class="t">09:14</span></div></div></div></div>
+</div>
+<br>
+
+<div class="panel"><h2>TVL by chain</h2>
+<table><tr><th>Chain</th><th class="r">TVL</th><th class="hide-m">Share</th><th class="r">7d</th><th class="r">30d</th><th class="hide-m r">30d trend</th></tr><tr><td>Ethereum</td><td class="r">$169.8K</td><td class="hide-m"><div class="bar"><i style="width:82%"></i></div></td><td class="r up">+0.4%</td><td class="r down">-1.4%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,6.0 3.7,6.6 7.3,5.3 11.0,4.8 14.7,5.0 18.3,5.8 22.0,4.4 25.7,3.0 29.3,19.9 33.0,18.5 36.7,20.0 40.3,20.0 44.0,19.8 47.7,21.1 51.3,23.7 55.0,23.2 58.7,25.0 62.3,22.1 66.0,23.7 69.7,22.9 73.3,20.3 77.0,19.4 80.7,18.6 84.3,19.0 88.0,17.9 91.7,17.2 95.3,17.7 99.0,17.9 102.7,16.5 106.3,15.0 110.0,16.4" fill="none" stroke="#f87171" stroke-width="1.8"/></svg></td></tr><tr><td>Base</td><td class="r">$23.1K</td><td class="hide-m"><div class="bar"><i style="width:11%"></i></div></td><td class="r up">+1.4%</td><td class="r up">+1.5%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,12.9 3.7,13.0 7.3,11.5 11.0,10.6 14.7,10.4 18.3,10.8 22.0,9.0 25.7,7.2 29.3,25.0 33.0,23.1 36.7,23.6 40.3,23.2 44.0,22.7 47.7,22.7 51.3,21.6 55.0,20.6 58.7,19.5 62.3,18.4 66.0,17.1 69.7,15.8 73.3,15.0 77.0,13.5 80.7,12.3 84.3,11.9 88.0,10.2 91.7,9.0 95.3,9.3 99.0,9.1 102.7,6.9 106.3,4.8 110.0,3.0" fill="none" stroke="#34d399" stroke-width="1.8"/></svg></td></tr><tr><td>Binance</td><td class="r">$14.9K</td><td class="hide-m"><div class="bar"><i style="width:7%"></i></div></td><td class="r up">+1.0%</td><td class="r up">+0.5%</td><td class="hide-m r"><svg viewBox="0 0 110 28" width="110" height="28"><polyline points="0.0,8.4 3.7,9.2 7.3,7.1 11.0,6.4 14.7,6.2 18.3,6.6 22.0,5.3 25.7,3.0 29.3,25.0 33.0,22.6 36.7,23.7 40.3,23.3 44.0,22.9 47.7,23.2 51.3,22.0 55.0,21.1 58.7,20.1 62.3,19.0 66.0,17.6 69.7,16.4 73.3,15.7 77.0,14.1 80.7,12.9 84.3,13.3 88.0,11.2 91.7,10.0 95.3,10.4 99.0,10.4 102.7,8.0 106.3,5.5 110.0,3.5" fill="none" stroke="#34d399" stroke-width="1.8"/></svg></td></tr></table></div>
+
+<div class="panel"><h2>Competitive position — Risk Curators</h2><table><tr><th>Rank</th><th>Protocol</th><th class="r">TVL</th><th class="r">7d</th></tr><tr class=""><td>#61</td><td>722 Capital</td><td class="r">$272.3K</td><td class="r down">-1.8%</td></tr><tr class=""><td>#62</td><td>Nysa</td><td class="r">$245.8K</td><td class="r up">+32.3%</td></tr><tr class=""><td>#63</td><td>Telos Consilium</td><td class="r">$237.0K</td><td class="r up">+0.1%</td></tr><tr class="me"><td>#64</td><td>Apostro</td><td class="r">$207.8K</td><td class="r up">+0.4%</td></tr><tr class=""><td>#65</td><td>Cassa</td><td class="r">$114.2K</td><td class="r down">-0.1%</td></tr><tr class=""><td>#66</td><td>B.Protocol Curator</td><td class="r">$97.9K</td><td class="r down">-0.6%</td></tr><tr class=""><td>#67</td><td>Dialectic</td><td class="r">$92.8K</td><td class="r down">-0.0%</td></tr></table><p class="muted" style="margin:10px 0 0;font-size:13px">The bot pings your team the moment a competitor overtakes you — or you overtake them.</p></div>
+
+<h2>Packages</h2>
+<div class="tiers">
+<div class="tier"><div>Starter</div><div class="price">$900 <span>one-off</span></div><ul>
+<li>Bot live in your group or channel</li><li>Daily digest + instant ±5% alerts (total & per chain), threshold tuned to your volatility</li>
+<li>Competitor rank alerts</li><li>/tvl /chains /peers commands</li><li>You own the code · Docker deploy in 1 command</li></ul></div>
+<div class="tier hot"><span class="tag">MOST CHOSEN</span><div>Pro</div><div class="price">$1,500 <span>one-off</span></div><ul>
+<li>Everything in Starter</li><li>Custom whale / pool / contract-event alerts</li>
+<li>Docs Q&amp;A assistant for your community chat</li><li>Custom thresholds & multiple chats</li></ul></div>
+<div class="tier"><div>Care</div><div class="price">$250 <span>/ month, optional</span></div><ul>
+<li>Managed hosting & uptime monitoring</li><li>Fixes when data sources change</li><li>New alerts on request</li><li>Cancel anytime</li></ul></div>
+</div>
+<br>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><b>1</b>Reply to the message you got with this link</div>
+<div class="step"><b>2</b>Bot running in your private test group within 24h</div>
+<div class="step"><b>3</b>Pay only after you've seen it working (USDC/USDT · Base, Arbitrum)</div>
+<div class="step"><b>4</b>Code + deploy handed over, or we host it for you</div>
+</div>
+<br>
+
+<div class="cta">Want this live for <b>Apostro</b>? Just reply in the Telegram chat where you received this link.</div>
+<div class="foot">Prototype generated from public DefiLlama data. Alerts above are a replay of real day-over-day moves on your TVL.</div>
+</div></body></html>
